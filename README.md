@@ -29,14 +29,14 @@ Works with Cursor, Claude Code, Codex, and other agents that speak the open skil
 ## Skills
 
 - **[independent-buyer-panel](./skills/independent-buyer-panel/SKILL.md)** - Judge a product without founder bias. Sixteen to eighteen real buyers, independent verdicts, no rescue mission.
-- **[hostile-product-checkup](./skills/hostile-product-checkup/SKILL.md)** - Pivot scan: 24-30 lanes, 14-day first dollar, 90-day stack. Food on the table, not a unicorn. No buyer panel.
+- **[hostile-product-checkup](./skills/hostile-product-checkup/SKILL.md)** - Product pivot brainstorm: facts first, what buyers already pay for, then 24-30 independent one-variable lanes. One direction to try, with a testable hypothesis. No buyer panel, no rent plan.
 
 ## Use
 
 After install, ask your agent:
 
 ```
-Brainstorm pivots that can put food on the table from: <url or paste>
+Brainstorm product pivots from: <url or paste>
 ```
 
 Or invoke by name: `/hostile-product-checkup` or `/independent-buyer-panel`.
