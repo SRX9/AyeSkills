@@ -21,7 +21,7 @@ One skill only:
 
 ```bash
 npx skills@latest add SRX9/Aye-Skills --skill independent-buyer-panel
-npx skills@latest add SRX9/Aye-Skills --skill hostile-product-checkup
+npx skills@latest add SRX9/Aye-Skills --skill product-pivot-brainstorm
 ```
 
 Works with Cursor, Claude Code, Codex, and other agents that speak the open skill format.
@@ -29,7 +29,7 @@ Works with Cursor, Claude Code, Codex, and other agents that speak the open skil
 ## Skills
 
 - **[independent-buyer-panel](./skills/independent-buyer-panel/SKILL.md)** - Judge a product without founder bias. Sixteen to eighteen real buyers, independent verdicts, no rescue mission.
-- **[hostile-product-checkup](./skills/hostile-product-checkup/SKILL.md)** - Product pivot brainstorm: facts first, what buyers already pay for, then 24-30 independent one-variable lanes. One direction to try, with a testable hypothesis. No buyer panel, no rent plan.
+- **[product-pivot-brainstorm](./skills/product-pivot-brainstorm/SKILL.md)** - Product pivot brainstorm: facts first, what buyers already pay for, then 24-30 independent one-variable lanes. One direction to try, with a testable hypothesis. No buyer panel, no rent plan.
 
 ## Use
 
@@ -39,7 +39,7 @@ After install, ask your agent:
 Brainstorm product pivots from: <url or paste>
 ```
 
-Or invoke by name: `/hostile-product-checkup` or `/independent-buyer-panel`.
+Or invoke by name: `/product-pivot-brainstorm` or `/independent-buyer-panel`.
 
 ## Add yours
 
