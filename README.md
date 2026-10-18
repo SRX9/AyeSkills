@@ -22,6 +22,7 @@ One skill only:
 ```bash
 npx skills@latest add SRX9/Aye-Skills --skill independent-buyer-panel
 npx skills@latest add SRX9/Aye-Skills --skill product-pivot-brainstorm
+npx skills@latest add SRX9/Aye-Skills --skill app-store-screenshots
 ```
 
 Works with Cursor, Claude Code, Codex, and other agents that speak the open skill format.
@@ -30,6 +31,7 @@ Works with Cursor, Claude Code, Codex, and other agents that speak the open skil
 
 - **[independent-buyer-panel](./skills/independent-buyer-panel/SKILL.md)** - Judge a product without founder bias. Sixteen to eighteen real buyers, independent verdicts, no rescue mission.
 - **[product-pivot-brainstorm](./skills/product-pivot-brainstorm/SKILL.md)** - Product pivot brainstorm: facts first, what buyers already pay for, then 24-30 independent one-variable lanes. One direction to try, with a testable hypothesis. No buyer panel, no rent plan.
+- **[app-store-screenshots](./skills/app-store-screenshots/SKILL.md)** - App Store and Google Play screenshots from your real app: value prop first, one message per screen, real trust signals only. Storyboard and per-screen prompts, images made with your AI's image generation, the real UI swapped back in, and upload-ready PNGs at exact store sizes. HTML fallback when no image model is available.
 
 ## Use
 
@@ -39,7 +41,11 @@ After install, ask your agent:
 Brainstorm product pivots from: <url or paste>
 ```
 
-Or invoke by name: `/product-pivot-brainstorm` or `/independent-buyer-panel`.
+```
+Make App Store screenshots for this app. Captures are in ./raw, logo in ./brand.
+```
+
+Or invoke by name: `/product-pivot-brainstorm`, `/independent-buyer-panel`, or `/app-store-screenshots`.
 
 ## Add yours
 

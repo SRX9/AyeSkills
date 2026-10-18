@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  One file = one store screenshot. Copy it per screen and delete what you do not use.
+  The first size is the design canvas: lay out in those px and keep --W/--H below in sync.
+  scripts/render.mjs exports every listed size.
+    App Store iPhone  1320x2868 1206x2622  (1206x2622 fills Apple's required iPhone slot)
+    App Store iPad    2064x2752            (own file, own 3:4 layout, iPad captures)
+    Google Play       1080x1920            (own file; no ratings, awards, quotes, "#1")
+-->
+<meta name="screenshot" content="1320x2868 1206x2622">
+<title>01 value prop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Caveat:wght@700&display=block" rel="stylesheet">
+<style>
+  /* Brand. Decide once, paste the same block into every screen of the set. */
+  :root {
+    --W: 1320px; --H: 2868px;  /* = first size in the meta tag */
+    --bg: #FFC43D;             /* canvas; also fills sub-pixel gaps when scaled */
+    --surface: #FFFFFF;        /* cards */
+    --ink: #121212;            /* headlines, body */
+    --muted: #6E6E73;          /* support lines, captions */
+    --brand: #1F6FEB;          /* accent word, icons */
+    --marker: #FFE58A;         /* highlighter and circle accents */
+    --font: "Inter Tight", system-ui, sans-serif;
+    --font-script: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { width: var(--W); height: var(--H); overflow: hidden; font-family: var(--font); color: var(--ink);
+    -webkit-font-smoothing: antialiased; }
+  /* Full bleed. The store rounds corners and adds gaps; never draw your own. */
+  .canvas { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+
+  /* Text. Sizes are for a 1320px-wide canvas; nothing smaller than 40px. */
+  .headline { position: absolute; left: 88px; right: 88px; top: 210px; text-align: center;
+    font-weight: 800; font-size: 210px; line-height: .96; letter-spacing: -.04em; text-wrap: balance; }
+  .lead { display: block; font-size: 88px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 18px; }
+  .sub { display: block; font-size: 68px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--muted); margin-top: 28px; }
+  .logo { display: block; height: 76px; margin: 0 auto 44px; }
+
+  /* Accent: one word or phrase per headline, one treatment for the whole set. */
+  .ac-color { color: var(--brand); }
+  .ac-marker { display: inline-block; padding: 0 .1em; transform: rotate(-2deg);
+    background: linear-gradient(transparent 18%, var(--marker) 18% 92%, transparent 92%); }
+  .ac-script { font-family: var(--font-script); font-weight: 700; font-size: 1.15em; letter-spacing: 0; color: var(--brand); }
+  .ac-circle { position: relative; display: inline-block; }
+  .ac-circle svg { position: absolute; left: -14%; top: -12%; width: 128%; height: 124%; color: var(--marker); overflow: visible; }
+
+  /* Device. Width drives everything; the frame scales with it.
+     Let it run off the bottom edge instead of shrinking it to fit. */
+  .device { position: absolute; width: 1040px; left: calc((var(--W) - 1040px) / 2); container-type: inline-size; }
+  .device .body { position: relative; padding: 3.3cqw; border-radius: 16cqw; background: #0B0B0C;
+    box-shadow: inset 0 0 0 .7cqw #3A3A3C, 0 5cqw 10cqw rgba(0, 0, 0, .22); }
+  .device .screen { display: block; width: 100%; aspect-ratio: 1206 / 2622; object-fit: cover; object-position: top;
+    border-radius: 12.8cqw; background: #FFF; }
+  .device .island { position: absolute; left: 50%; top: 5.9cqw; width: 29.3cqw; height: 8.7cqw;
+    transform: translateX(-50%); border-radius: 99px; background: #000; }
+  /* Google Play: punch-hole Android frame. Never show an iPhone on Play, or an Android phone on the App Store. */
+  .device.android .body { border-radius: 9cqw; }
+  .device.android .screen { aspect-ratio: 9 / 20; border-radius: 6.5cqw; }
+  .device.android .island { top: 6.2cqw; width: 4cqw; height: 4cqw; }
+
+  /* Pop-out: one real UI element lifted out of a capture, bigger than the phone shows it.
+     Element at x y w h in capture pixels -> on the img: object-view-box: xywh(Xpx Ypx Wpx Hpx)
+     and on the card: aspect-ratio: W / H. Chromium only, which is what render.mjs uses. */
+  .popout { position: absolute; overflow: hidden; border-radius: 44px; background: var(--surface);
+    box-shadow: 0 48px 96px rgba(0, 0, 0, .20), 0 10px 24px rgba(0, 0, 0, .10); }
+  .popout img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Floating UI built from the app's real tokens (frameless screens, stat bubbles, chips). */
+  .card { position: absolute; background: var(--surface); border-radius: 44px; padding: 40px 48px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, .16), 0 8px 20px rgba(0, 0, 0, .08); }
+  .chip { display: inline-flex; align-items: center; gap: 18px; padding: 22px 38px; border-radius: 999px;
+    background: var(--surface); font-size: 46px; font-weight: 700; box-shadow: 0 16px 40px rgba(0, 0, 0, .12); }
+  .stat { font-size: 124px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .stat small { display: block; margin-top: 8px; font-size: 44px; font-weight: 600; letter-spacing: -.01em; color: var(--muted); }
+
+  /* Trust. Real, sourced signals only. App Store only: Google Play forbids them. */
+  .trust { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 72px; }
+  .laurel { display: flex; align-items: center; gap: 16px; }
+  .laurel .wreath { width: 72px; height: 180px; fill: currentColor; stroke: currentColor; }
+  .laurel .wreath:last-child { transform: scaleX(-1); }
+  .laurel .v { font-size: 100px; font-weight: 800; letter-spacing: -.04em; line-height: 1; text-align: center; }
+  .laurel .l { font-size: 40px; font-weight: 600; text-align: center; color: var(--muted); margin-top: 6px; }
+  .stars { display: flex; justify-content: center; gap: 10px; color: #FFB400; }
+  .stars svg { width: 58px; height: 58px; fill: currentColor; }
+  .quote { font-size: 60px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-align: center; }
+  .quote cite { display: block; margin-top: 16px; font-size: 42px; font-weight: 600; font-style: normal; color: var(--muted); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 320px; display: flex; align-items: center;
+    justify-content: center; gap: 20px; background: var(--band, rgba(0, 0, 0, .07));
+    font-size: 76px; font-weight: 800; letter-spacing: -.03em; }
+
+  /* Long lists and grids fade out instead of hard-cutting. */
+  .fade-bottom { -webkit-mask-image: linear-gradient(#000 55%, transparent 92%); mask-image: linear-gradient(#000 55%, transparent 92%); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+</svg>
+
+<main class="canvas">
+  <!-- Headline: 2-5 words, one accent. Replace all placeholder copy. -->
+  <h1 class="headline">
+    <span class="lead">Short lead-in</span>
+    Outcome in <span class="ac-marker">three</span> words
+  </h1>
+
+  <!-- Trust row: REAL numbers only, with a source in storyboard.md. Delete on Google Play. -->
+  <div class="trust" style="top: 800px">
+    <div class="laurel">
+      <svg class="wreath"></svg>
+      <div><div class="v">4.8</div><div class="l">2.1K ratings</div></div>
+      <svg class="wreath"></svg>
+    </div>
+    <div class="laurel">
+      <svg class="wreath"></svg>
+      <div><div class="v">100K+</div><div class="l">users</div></div>
+      <svg class="wreath"></svg>
+    </div>
+  </div>
+
+  <!-- Device with a real capture (status bar 9:41, full bars). Runs off the bottom edge. -->
+  <div class="device" style="top: 1120px">
+    <div class="body">
+      <img class="screen" src="../../raw/01-home.png" alt="">
+      <div class="island"></div>
+    </div>
+  </div>
+
+  <!-- Pop-out of the one element this screen is about: its rect in the capture, in capture pixels. -->
+  <div class="popout" style="left: 60px; top: 1560px; width: 1200px; aspect-ratio: 1110 / 684">
+    <img src="../../raw/01-home.png" alt="" style="object-view-box: xywh(48px 450px 1110px 684px)">
+  </div>
+</main>
+
+<!--
+  More parts. Paste inside <main> and position with style="top/left".
+
+  Stars + quote (App Store only; a real review, first name or handle):
+    <div style="position:absolute; top:240px; left:120px; right:120px">
+      <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+      <p class="quote" style="margin-top:28px">"Short real quote"<cite>Name</cite></p>
+    </div>
+
+  Footer band (one trust line or the brand name):
+    <div class="band" style="--band:#FFD27A">Brand</div>
+
+  Hand-drawn circle accent (wrap the word):
+    <span class="ac-circle">Word<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M14 58C10 24 70 8 118 10c52 2 78 24 72 48-6 26-60 38-106 34C40 88 10 76 12 52c2-16 28-30 58-34" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+
+  Stat bubble:
+    <div class="card" style="top:1700px; left:90px; background:var(--brand); color:#fff"><div class="stat">-78%<small style="color:#fff">doomscrolling</small></div></div>
+
+  Chip:
+    <span class="chip" style="position:absolute; top:1500px; left:640px">Selected option</span>
+
+  Android frame for Google Play:
+    <div class="device android" style="top:700px"><div class="body"><img class="screen" src="../../raw/android-01.png" alt=""><div class="island"></div></div></div>
+
+  Bleed: give any element a negative left/right/bottom so it runs off the canvas.
+-->
+
+<script>
+  // Laurel wreath: draws the left branch into every svg.wreath; CSS mirrors the second one.
+  for (const svg of document.querySelectorAll('svg.wreath')) {
+    const R = 80, C = [100, 100], rad = (d) => (d * Math.PI) / 180;
+    const at = (deg, off = 0, along = 0) => {
+      const p = rad(deg);
+      return [C[0] + (R + off) * Math.cos(p) - along * Math.sin(p), C[1] + (R + off) * Math.sin(p) + along * Math.cos(p)];
+    };
+    const leaf = (deg, side, s) => {
+      const [x, y] = at(deg, side * 9 * s, 6 * s).map((n) => n.toFixed(1));
+      return `<ellipse cx="${x}" cy="${y}" rx="${(6.5 * s).toFixed(1)}" ry="${(15 * s).toFixed(1)}" stroke="none"
+        transform="rotate(${(deg - 180 - 28 * side).toFixed(1)} ${x} ${y})"/>`;
+    };
+    let out = '';
+    [125, 142, 159, 176, 193, 210, 227].forEach((deg, i) => {
+      const s = 1 - i * 0.05;
+      out += leaf(deg, 1, s) + leaf(deg, -1, s);
+    });
+    out += leaf(244, 0, 0.75);
+    const [x0, y0] = at(120), [x1, y1] = at(238);
+    out += `<path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke-width="3" stroke-linecap="round"/>`;
+    svg.setAttribute('viewBox', '0 0 80 200');
+    svg.innerHTML = out;
+  }
+</script>
+</body>
+</html>
